@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Le Sommeil en Pyjama — le journal hebdomadaire du sommeil : matelas, études et petites révolutions de la nuit, en français." />
+    <link rel="icon" href="data:," />
+    <title>Le Sommeil en Pyjama — Les nouvelles du sommeil, chaque semaine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f5f3fa;
+        --paper-2: #eceaf4;
+        --ink: #26223f;
+        --ink-soft: #57536f;
+        --night: #2b2760;
+        --night-deep: #1d1a45;
+        --lav: #b7b0dd;
+        --lav-soft: #dcd8f0;
+        --amber: #d98a1f;
+        --amber-soft: #f7e3c2;
+        --line: #cfc9e4;
+        --card: #ffffff;
+        --stripe-a: #3c3790;
+        --stripe-b: #f5f3fa;
+        --ok: #2e7d4f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #131126;
+          --paper-2: #1a1733;
+          --ink: #eceaf6;
+          --ink-soft: #b3aed0;
+          --night: #8f88d8;
+          --night-deep: #0d0b20;
+          --lav: #6f68a8;
+          --lav-soft: #2c2850;
+          --amber: #f0ab45;
+          --amber-soft: #3d2f14;
+          --line: #37335e;
+          --card: #1c1938;
+          --stripe-a: #8f88d8;
+          --stripe-b: #131126;
+          --ok: #7fc79b;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, a.btn {
+        min-height: 2.5rem;
+      }
+      a { color: var(--night); }
+      @media (prefers-color-scheme: dark) { a { color: var(--lav); } }
+
+      /* ---------- Pyjama stripe band ---------- */
+      .stripes {
+        height: 14px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--stripe-a) 0 26px,
+          var(--stripe-b) 26px 40px,
+          var(--stripe-a) 40px 46px,
+          var(--stripe-b) 46px 72px
+        );
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead {
+        background: var(--night-deep);
+        color: #f2f0fb;
+        padding: 2.6rem 1.25rem 2.2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) {
+        .masthead { background: #0d0b20; border-bottom: 1px solid var(--line); }
+      }
+      .moon {
+        display: inline-block;
+        width: 44px; height: 44px;
+        margin-bottom: .6rem;
+      }
+      .masthead h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2.3rem, 7vw, 3.9rem);
+        line-height: 1.05;
+        margin: 0 0 .55rem;
+        letter-spacing: .01em;
+      }
+      .masthead h1 em { font-style: italic; color: #f0c169; }
+      .tagline {
+        max-width: 34rem;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        color: #cfcbea;
+      }
+      .mast-meta {
+        margin-top: 1.15rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem .9rem;
+        justify-content: center;
+        font-size: .82rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #a49ed6;
+      }
+      .mast-meta span::before { content: "·"; margin-right: .9rem; color: #6f68a8; }
+      .mast-meta span:first-child::before { content: ""; margin: 0; }
+
+      /* ---------- Layout ---------- */
+      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+      .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- Article ---------- */
+      article { padding: 2.4rem 0 0; }
+      .kicker {
+        display: flex; align-items: center; gap: .7rem;
+        font-size: .8rem; font-weight: 700;
+        letter-spacing: .16em; text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: .9rem;
+      }
+      .kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      article h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(1.9rem, 5.4vw, 2.9rem);
+        line-height: 1.12;
+        margin: 0 0 .8rem;
+      }
+      .standfirst {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 1.22rem;
+        line-height: 1.5;
+        color: var(--ink-soft);
+        margin: 0 0 1.1rem;
+      }
+      .byline {
+        display: flex; flex-wrap: wrap; gap: .35rem 1.1rem;
+        font-size: .9rem; color: var(--ink-soft);
+        padding-bottom: 1.3rem;
+        border-bottom: 2px solid var(--ink);
+        margin-bottom: 1.6rem;
+      }
+      .byline strong { color: var(--ink); }
+
+      .hero { margin: 0 0 .5rem; }
+      .hero-frame {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .hero img { display: block; width: 100%; height: auto; }
+      .hero figcaption {
+        font-size: .88rem; color: var(--ink-soft);
+        padding: .55rem .2rem 0;
+      }
+      .rock-toggle {
+        display: inline-flex; align-items: center; gap: .55rem;
+        margin-top: .7rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: .55rem 1.05rem;
+        font: inherit; font-size: .92rem; font-weight: 600;
+        cursor: pointer;
+      }
+      .rock-toggle[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); }
+      @media (prefers-color-scheme: dark) {
+        .rock-toggle[aria-pressed="true"] { background: var(--lav-soft); color: var(--ink); }
+      }
+      @keyframes gentle-rock {
+        0%, 100% { transform: rotate(-0.7deg) translateX(-3px); }
+        50% { transform: rotate(0.7deg) translateX(3px); }
+      }
+      .hero-frame.rocking { animation: gentle-rock 4s ease-in-out infinite; transform-origin: 50% 100%; }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-frame.rocking { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      article p { margin: 0 0 1.15rem; }
+      article p.lede::first-letter {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 3.1em;
+        float: left;
+        line-height: .82;
+        padding: .06em .12em 0 0;
+        color: var(--night);
+        font-weight: 600;
+      }
+      article h3 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.45rem; font-weight: 600;
+        margin: 2rem 0 .6rem;
+      }
+
+      /* ---------- Key figures ---------- */
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+        margin: 1.8rem 0;
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .figure {
+        padding: 1.15rem 1.2rem 1rem;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .figure .num {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 2.3rem; font-weight: 700; line-height: 1;
+        color: var(--night);
+        display: block; margin-bottom: .3rem;
+      }
+      @media (prefers-color-scheme: dark) { .figure .num { color: var(--lav); } }
+      .figure .lbl { font-size: .93rem; color: var(--ink-soft); line-height: 1.4; display: block; }
+      .figure.zero .num { color: var(--amber); }
+      @media (min-width: 640px) {
+        .figures { grid-template-columns: repeat(3, 1fr); }
+        .figure.wide { grid-column: span 2; }
+      }
+
+      .pull {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 1.5rem; line-height: 1.4;
+        text-align: center;
+        margin: 2.2rem auto;
+        max-width: 32rem;
+        color: var(--night);
+      }
+      @media (prefers-color-scheme: dark) { .pull { color: var(--lav); } }
+      .pull::before, .pull::after { content: "—"; display: block; font-size: 1rem; color: var(--amber); font-style: normal; }
+
+      /* ---------- Source box ---------- */
+      .source {
+        background: var(--paper-2);
+        border-radius: 12px;
+        padding: 1.2rem 1.3rem;
+        margin: 2rem 0;
+        font-size: .95rem;
+      }
+      .source h4 {
+        margin: 0 0 .5rem; font-size: .8rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+      }
+      .source p { margin: 0 0 .5rem; }
+      .source p:last-child { margin-bottom: 0; }
+
+      /* ---------- Editions / about ---------- */
+      section.block { padding: 2.6rem 0 0; }
+      section.block h3 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.7rem; font-weight: 600; margin: 0 0 .4rem;
+      }
+      section.block .intro { color: var(--ink-soft); margin: 0 0 1.4rem; max-width: 36rem; }
+      .edition-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .edition-list li {
+        display: flex; gap: 1rem; align-items: baseline;
+        padding: 1rem .2rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .edition-list .no {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 700; font-size: 1.3rem; color: var(--amber);
+        min-width: 2.6rem;
+      }
+      .edition-list .t { font-weight: 600; }
+      .edition-list .d { color: var(--ink-soft); font-size: .9rem; display: block; }
+      .edition-list .next { color: var(--ink-soft); font-style: italic; }
+
+      .about-grid { display: grid; gap: 1.2rem; }
+      @media (min-width: 640px) { .about-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .about-item { border-top: 3px solid var(--amber); padding-top: .7rem; }
+      .about-item strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: 1.12rem; margin-bottom: .25rem; }
+      .about-item p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 3.2rem;
+        background: var(--night-deep);
+        color: #cfcbea;
+        padding: 2rem 1.25rem 2.4rem;
+        text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { footer { background: #0d0b20; border-top: 1px solid var(--line); } }
+      footer .fname { font-family: "Newsreader", Georgia, serif; font-size: 1.4rem; color: #f2f0fb; margin-bottom: .3rem; }
+      footer p { margin: 0 auto; max-width: 32rem; font-size: .92rem; }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <svg class="moon" viewBox="0 0 48 48" aria-hidden="true"><path d="M33.5 30.6A15.5 15.5 0 1 1 17.4 14.5a12.4 12.4 0 0 0 16.1 16.1Z" fill="#f0c169"/><circle cx="36" cy="10" r="1.8" fill="#cfcbea"/><circle cx="41" cy="18" r="1.2" fill="#cfcbea"/><circle cx="8" cy="34" r="1.3" fill="#cfcbea"/></svg>
+      <h1>Le Sommeil <em>en Pyjama</em></h1>
+      <p class="tagline">Les nouvelles du sommeil, en français — en version courte.</p>
+      <div class="mast-meta">
+        <span>Chaque semaine</span>
+        <span>En français</span>
+        <span>Sources vérifiées</span>
+      </div>
+    </header>
+    <div class="stripes" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <article id="article-1">
+        <div class="kicker">Nº 1 · Étude de la semaine · Genève</div>
+        <h2>Et si votre lit vous berçait toute la nuit&nbsp;?</h2>
+        <p class="standfirst">À Genève, un lit qui berce toute la nuit n'aide pas à s'endormir plus vite — mais aide à rester endormi.</p>
+        <div class="byline">
+          <span><strong>Le Sommeil en Pyjama</strong></span>
+          <span>Édition d'octobre 2026</span>
+          <span>Journal of Sleep Research</span>
+        </div>
+
+        <figure class="hero">
+          <div class="hero-frame" id="heroFrame">
+            <img src="assets/lit-bercant-geneve.webp" alt="Illustration d'une chambre à Genève, la nuit : une personne dort paisiblement dans un lit à bascule en bois, sous une couette rayée bleu et blanc, avec le Jet d'Eau et la lune visibles par la fenêtre." width="1536" height="1024" />
+          </div>
+          <figcaption>Le lit balance à 0,25&nbsp;Hz, toutes les 4 secondes, sur 10,5&nbsp;cm.</figcaption>
+          <button class="rock-toggle" id="rockToggle" type="button" aria-pressed="false">🌙 Activer le mode bercement</button>
+        </figure>
+
+        <p class="lede">À Genève, 16 adultes qui dorment mal ont passé deux nuits en laboratoire : une sur un lit immobile, une sur un lit berçant. Même moteur, même suivi — seule différence, le balancement.</p>
+
+        <div class="figures" role="table" aria-label="Résultats clés de l'étude">
+          <div class="figure"><span class="num">−34&nbsp;%</span><span class="lbl">de temps éveillé la nuit</span></div>
+          <div class="figure"><span class="num">+25&nbsp;%</span><span class="lbl">de qualité ressentie au réveil</span></div>
+          <div class="figure"><span class="num">+4,5&nbsp;%</span><span class="lbl">d'efficacité du sommeil</span></div>
+          <div class="figure"><span class="num">−15,5&nbsp;%</span><span class="lbl">de sommeil léger</span></div>
+          <div class="figure zero wide"><span class="num">0</span><span class="lbl">effet sur l'endormissement ni sur la mémoire du lendemain.</span></div>
+        </div>
+
+        <h3>Moins de réveils</h3>
+        <p>La nuit bercée est plus continue : moins de réveils, moins de sommeil léger, et des ondes cérébrales qui se synchronisent sur le rythme du lit.</p>
+
+        <p class="pull">Bien dormir, c'est rester endormi.</p>
+
+        <h3>À retenir</h3>
+        <p>Limite : une seule nuit, 16 jeunes adultes, en laboratoire. C'est prometteur, pas une preuve définitive. Mais la leçon est claire : le confort se juge sur la nuit entière, pas sur les premières minutes.</p>
+
+        <div class="source">
+          <h4>La source</h4>
+          <p><strong>Perrault et al.</strong> — «&nbsp;Whole-Night Gentle Rocking Improves Sleep…&nbsp;», <em>Journal of Sleep Research</em>, 2026. Université de Genève.</p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/42268039/" target="_blank" rel="noopener">Lire le résumé sur PubMed</a> · <a href="https://onlinelibrary.wiley.com/doi/10.1111/jsr.70392?cookieSet=1" target="_blank" rel="noopener">L'article chez l'éditeur (Wiley)</a> · DOI : 10.1111/jsr.70392</p>
+        </div>
+
+      </article>
+
+      <section class="block" aria-labelledby="editions-title">
+        <h3 id="editions-title">Les éditions</h3>
+        <p class="intro">Une nouveauté par semaine, vérifiée à la source.</p>
+        <ul class="edition-list">
+          <li>
+            <span class="no">Nº 1</span>
+            <span><span class="t">Et si votre lit vous berçait toute la nuit ?</span>
+            <span class="d">Octobre 2026 · Étude de l'Université de Genève · <a href="#article-1">Lire l'article</a></span></span>
+          </li>
+          <li>
+            <span class="no">Nº 2</span>
+            <span class="next">Prochaine édition vendredi matin.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <h3 id="about-title">En pyjama, mais sérieux</h3>
+        <p class="intro">Chaque semaine, l'essentiel sur le sommeil et les matelas.</p>
+        <div class="about-grid">
+          <div class="about-item">
+            <strong>Une étude à la fois</strong>
+            <p>Lue à la source, jamais de seconde main.</p>
+          </div>
+          <div class="about-item">
+            <strong>Les chiffres, tous</strong>
+            <p>Même les résultats nuls ou préliminaires.</p>
+          </div>
+          <div class="about-item">
+            <strong>En français, chaque semaine</strong>
+            <p>Court, clair, à lire en pyjama.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="fname">Le Sommeil en Pyjama</div>
+      <p>Les nouvelles du sommeil, en bref.<br />Bonne nuit — à vendredi.</p>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById('rockToggle');
+        var frame = document.getElementById('heroFrame');
+        toggle.addEventListener('click', function () {
+          var on = frame.classList.toggle('rocking');
+          toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+          toggle.textContent = on ? '🌙 Bercement activé — bonne nuit' : '🌙 Activer le mode bercement';
+        });
+      })();
+    </script>
+  </body>
+</html>
